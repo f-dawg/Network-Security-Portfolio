@@ -1,0 +1,50 @@
+# Fahim — CSA30203 Network Security E-Portfolio
+
+A responsive, single-page GitHub Pages portfolio built for the CSA30203 Individual E-Portfolio assignment.
+
+## Files
+- `index.html` — all portfolio content and sections
+- `styles.css` — responsive dark navy / electric lime design
+- `script.js` — mobile navigation and smooth anchor navigation
+
+## Preview locally
+Open `index.html` in a browser. For a local development server, use VS Code Live Server or run:
+```bash
+python -m http.server 8000
+```
+Then visit `http://localhost:8000`.
+
+## Publish with GitHub Pages
+1. Create a new **public** GitHub repository, e.g. `csa30203-network-security-portfolio`.
+2. Upload `index.html`, `styles.css`, `script.js` and this README to the repository root.
+3. Open **Settings → Pages**.
+4. Under **Build and deployment**, select **Deploy from a branch**.
+5. Choose branch `main` and folder `/ (root)`, then Save.
+6. Wait for GitHub Pages to publish the site. The URL will look like:
+   `https://YOUR-USERNAME.github.io/csa30203-network-security-portfolio/`
+
+## Before submitting — important personalisation checklist
+- Verify the exact official wording of your programme and education dates.
+- Consider removing the matric number if the site will remain public.
+- Replace the sample project description with your actual project scope, tools, role and outcome.
+- Add genuine screenshots / links for Packet Tracer, ACL, NAT, routing, Wireshark or other completed labs.
+- Do not leave any placeholder evidence link fields blank in the final version; replace them with actual artefact links or remove them.
+- Reassess the skill levels and progress bars honestly. They are illustrative prompts, not measured scores.
+- Personalise the reflection with one real challenge, your actions, outcome and learning.
+- Verify that job advertisements remain live and record your access date.
+- Add your actual CV, LinkedIn and GitHub profile links if you want to share them.
+- Check the lecturer's preferred citation style and adjust the references accordingly.
+
+## Accuracy note
+This portfolio distinguishes confirmed academic details supplied by the student from proposed learning goals and evidence placeholders. It does not claim that suggested certifications have been earned or that draft lab exercises have been successfully completed.
+
+## Assignment alignment
+1. Academic background, interests and career direction
+2. Career exploration — Network Security Engineer, SOC Analyst and Penetration Tester
+3. Selected career and relevance to network security
+4. Future prospects — AI-assisted security, Zero Trust and cloud/hybrid networking
+5. Transferable skills and competency gaps
+6. Personal career development plan with timelines and evidence
+7. Personal reflection and commitment
+8. Supporting evidence and references
+9. Professional organisation and presentation
