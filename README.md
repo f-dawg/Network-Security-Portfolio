@@ -6,6 +6,7 @@ A responsive, single-page GitHub Pages portfolio built for the CSA30203 Individu
 - `index.html` — all portfolio content and sections
 - `styles.css` — responsive dark navy / electric lime design
 - `script.js` — mobile navigation and smooth anchor navigation
+- `NETWORKPRO FORZIQ.pdf` — the supplied 2026 NetworkPro Bootcamp participation certificate
 
 ## Preview locally
 Open `index.html` in a browser. For a local development server, use VS Code Live Server or run:
@@ -52,3 +53,20 @@ This portfolio distinguishes confirmed academic details supplied by the student 
 
 ## Current FYP status
 The featured individual project, “Web-Based Cybersecurity Risk Assessment Tool,” is at planning/proposal stage and is not yet finalised or approved. Laravel/PHP is the selected backend direction; Python is being considered for Nmap integration or scan-result processing. The student’s intended focus is backend development and security functionality. MySQL, frontend libraries, dashboard visualisation and PDF generation remain proposed components until confirmed in the final design.
+
+
+## Personalisation update
+The profile now reflects the student's stated interests in networking, penetration testing, Linux, UI design, multimedia, photography, sports and travel. The skills are presented as self-assessed basic-to-intermediate or developing capabilities, not advanced expertise. The NetworkPro Bootcamp certificate is included as a participation/completion certificate.
+
+## Current degree FYP
+The individual FYP is at planning/proposal stage and is not yet finalised or approved. The selected backend direction is Laravel/PHP; Python is being considered for Nmap integration or scan-result processing. The student's intended focus is backend development and security functionality. Other components such as MySQL, frontend libraries, Chart.js and Dompdf remain proposed pending final design.
+
+
+## Design V4 updates
+- Refined UI/UX interaction lab inspired by the supplied reference videos.
+- Dark/light theme toggle with animated squash feedback.
+- Expandable portfolio search (press `/`), with keyboard dismissal.
+- Sliding tab-pill demonstrations and skill-category filters.
+- Restrained magnetic CTA movement, responsive layouts and reduced-motion support.
+
+Upload all files in this folder to the root of the existing GitHub repository, replacing the previous versions. Keep `NETWORKPRO FORZIQ.pdf` alongside `index.html`.
