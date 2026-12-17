@@ -86,16 +86,6 @@ function renderSearch(query=''){
 }
 searchInput?.addEventListener('input',()=>renderSearch(searchInput.value));
 
-// Demonstration toggle with squash feedback.
-const demoToggle=document.getElementById('demoToggle');
-demoToggle?.addEventListener('click',()=>{const on=demoToggle.getAttribute('aria-checked')!=='true';demoToggle.setAttribute('aria-checked',String(on));demoToggle.setAttribute('aria-label',on?'Turn focus mode off':'Turn focus mode on');});
-
-// Sliding tab pill: compute positions from the actual tab dimensions.
-const demoTabs=[...document.querySelectorAll('.demo-tab')];const demoGlider=document.querySelector('.tab-glider');
-function moveDemoGlider(tab){if(!tab||!demoGlider)return;demoGlider.style.width=`${tab.offsetWidth}px`;demoGlider.style.transform=`translateX(${tab.offsetLeft-3}px)`;}
-demoTabs.forEach(tab=>tab.addEventListener('click',()=>{demoTabs.forEach(t=>{t.classList.toggle('active',t===tab);t.setAttribute('aria-selected',String(t===tab));});moveDemoGlider(tab);const copy={Overview:'A smooth tab pill keeps the active location clear.',Skills:'Clear selection helps visitors explore technical capabilities.',Projects:'Project tabs make detailed evidence easier to scan.'};document.getElementById('demoTabText').textContent=copy[tab.dataset.demoTab]||'';}));
-if(demoTabs.length){moveDemoGlider(demoTabs[0]);window.addEventListener('resize',()=>moveDemoGlider(demoTabs.find(t=>t.classList.contains('active'))));}
-
 // Skill category tabs with a sliding indicator.
 const skillButtons=[...document.querySelectorAll('.skill-filter-btn')];const skillGlider=document.querySelector('.skill-filter-glider');
 function moveSkillGlider(btn){if(!btn||!skillGlider)return;skillGlider.style.width=`${btn.offsetWidth}px`;skillGlider.style.transform=`translateX(${btn.offsetLeft-4}px)`;}
@@ -103,4 +93,4 @@ skillButtons.forEach(btn=>btn.addEventListener('click',()=>{skillButtons.forEach
 if(skillButtons.length){moveSkillGlider(skillButtons[0]);window.addEventListener('resize',()=>moveSkillGlider(skillButtons.find(b=>b.classList.contains('active'))));}
 
 // Gentle magnetic response on desktop only; disabled for touch and reduced motion.
-if(!reduceMotion&&window.matchMedia('(pointer:fine)').matches){document.querySelectorAll('.lab-magnetic,.hero-actions .btn-primary').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)*.09,dy=(e.clientY-r.top-r.height/2)*.12;el.style.transform=`translate(${dx}px,${dy}px)`;});el.addEventListener('pointerleave',()=>{el.style.transform='';});});}
+if(!reduceMotion&&window.matchMedia('(pointer:fine)').matches){document.querySelectorAll('.hero-actions .btn-primary').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)*.09,dy=(e.clientY-r.top-r.height/2)*.12;el.style.transform=`translate(${dx}px,${dy}px)`;});el.addEventListener('pointerleave',()=>{el.style.transform='';});});}
