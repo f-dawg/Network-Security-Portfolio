@@ -27,7 +27,7 @@ Then visit `http://localhost:8000`.
 - Verify the exact official wording of your programme and education dates.
 - Consider removing the matric number if the site will remain public.
 - Replace the sample project description with your actual project scope, tools, role and outcome.
-- Add genuine screenshots / links for Packet Tracer, ACL, NAT, routing, Wireshark or other completed labs.
+- Add genuine screenshots / links for Packet Tracer, ACL, NAT, routing, Wireshark or other completed labs. Do not recreate old evidence as if it were an original screenshot.
 - Do not leave any placeholder evidence link fields blank in the final version; replace them with actual artefact links or remove them.
 - Reassess the skill levels and progress bars honestly. They are illustrative prompts, not measured scores.
 - Personalise the reflection with one real challenge, your actions, outcome and learning.
@@ -48,3 +48,7 @@ This portfolio distinguishes confirmed academic details supplied by the student 
 7. Personal reflection and commitment
 8. Supporting evidence and references
 9. Professional organisation and presentation
+
+
+## Current FYP status
+The featured individual project, “Web-Based Cybersecurity Risk Assessment Tool,” is at planning/proposal stage and is not yet finalised or approved. Laravel/PHP is the selected backend direction; Python is being considered for Nmap integration or scan-result processing. The student’s intended focus is backend development and security functionality. MySQL, frontend libraries, dashboard visualisation and PDF generation remain proposed components until confirmed in the final design.
