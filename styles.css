@@ -512,3 +512,27 @@ h1,h2{line-height:1.12;overflow:visible}
 @media(max-width:760px){
   .hero h1 > span{white-space:normal}
 }
+
+
+/* Descender safety: reserve space below gradient heading glyphs (g, p, y). */
+.section-heading h2,
+.contact-panel h2{
+  line-height:1.18;
+  overflow:visible;
+}
+.section-heading h2 > span,
+.contact-panel h2 > span{
+  display:inline-block;
+  line-height:1.18;
+  padding-bottom:.16em;
+  margin-bottom:-.16em;
+  overflow:visible;
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+}
+.section-heading,
+.section-heading > div,
+.contact-panel,
+.contact-panel > div{
+  overflow:visible;
+}
