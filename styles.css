@@ -312,3 +312,143 @@ h1 .decode-char,h2 .decode-char{will-change:contents}
  .theme-wipe{display:none}
  .loading-ring{animation:none}
 }
+
+
+/* Final refinement: warm, readable light theme and balanced information density. */
+body.light-mode{
+ --bg:#f4f1e9;--bg2:#ebe7dc;--panel:#fffdf7;--panel2:#f7f4ec;
+ --line:#d8d0c2;--text:#29383a;--muted:#59696a;--lime:#567b3e;--lime2:#426632;
+ color:var(--text);background:var(--bg);
+}
+body.light-mode .topbar{background:rgba(244,241,233,.94);border-color:#d8d0c2}
+body.light-mode .hero-visual{background:radial-gradient(circle at 50% 42%,#e7eee4 0,#dce6dc 48%,#f4f1e9 100%);border-color:#cbd5c7}
+body.light-mode .visual-stamp{background:rgba(255,253,247,.88);border-color:#bdcbb6;color:#53654f}
+body.light-mode .visual-stamp b{color:#456b36}
+body.light-mode .signal-card{background:rgba(255,253,247,.94);color:#293b36;border-color:#b9c9b2;box-shadow:0 15px 38px rgba(60,70,52,.13)}
+body.light-mode .signal-label,body.light-mode .signal-sub{color:#596c62}
+body.light-mode .signal-card strong{color:#263b32}
+body.light-mode .node{background:#fffdf7;color:#3f5d46;border-color:#b6c8b0}
+body.light-mode .visual-code{color:#50675f}
+body.light-mode .panel,body.light-mode .identity,body.light-mode .education,body.light-mode .skill-panel,
+body.light-mode .reflection-prompts>div,body.light-mode .evidence-card,body.light-mode .comparison,
+body.light-mode .security-stack,body.light-mode .cert-card,body.light-mode .search-panel,
+body.light-mode .career-card,body.light-mode .trend-card,body.light-mode .gap-panel{
+ background:#fffdf7;color:#29383a;border-color:#d8d0c2;box-shadow:0 12px 34px rgba(72,63,45,.055)
+}
+body.light-mode .bio-panel{background:linear-gradient(145deg,#fffdf7,#f5f1e7)}
+body.light-mode .bio-panel p,body.light-mode .chosen-copy p,body.light-mode .reflection-main p,
+body.light-mode .stack-item p,body.light-mode .career-card p,body.light-mode .card-detail p,
+body.light-mode .trend-card p,body.light-mode .skill-row small,body.light-mode .reference p,
+body.light-mode .cert-card p,body.light-mode .section-note,body.light-mode .identity-row strong,
+body.light-mode .edu-item p{color:#526164}
+body.light-mode .bio-panel h3,body.light-mode .reflection-main h3,body.light-mode .chosen-copy h3,
+body.light-mode .career-card h3,body.light-mode .trend-card h3,body.light-mode .stack-item h4,
+body.light-mode .reference strong,body.light-mode .cert-card h3{color:#29383a}
+body.light-mode .panel-label,body.light-mode .identity-row>span,body.light-mode .reference>span,
+body.light-mode .evidence-type,body.light-mode .road-time{color:#4f713c}
+body.light-mode .comparison th,body.light-mode .comparison td{color:#405052;border-color:#e2dbcf}
+body.light-mode .callout{background:#edf0e7;color:#45554b;border-color:#7b9566}
+body.light-mode .callout strong{color:#456b36}
+body.light-mode .tag-row span,body.light-mode .evidence-tags span{color:#456b36;border-color:#c9d4c0;background:#f4f6ef}
+body.light-mode .skill-filter{background:#f0ece2;border-color:#d8d0c2}
+body.light-mode .skill-filter-btn{color:#526164;font-size:13px}
+body.light-mode .skill-filter-btn.active{color:#26382c}
+body.light-mode .skill-filter-glider{background:#d5e0ca}
+body.light-mode .skill-row strong{color:#29383a}
+body.light-mode .level{color:#52753c}
+body.light-mode .meter{background:#e2e5dc}
+body.light-mode .meter i{background:linear-gradient(90deg,#7a9a63,#557b3e)}
+body.light-mode .road-proof{background:#f2f0e8;border-color:#ddd6c9}
+body.light-mode .road-proof span{color:#526164}
+body.light-mode .reference a,body.light-mode .cert-card a{color:#456b36;border-color:#aebf9f}
+body.light-mode .reflection-sign,body.light-mode .reflection-sign span{color:#52753c}
+body.light-mode .contact-panel{background:linear-gradient(120deg,#e9eee4,#f7f3e9 70%);border-color:#c6d2bc}
+body.light-mode .contact-panel p,body.light-mode .contact-meta strong{color:#43534c}
+body.light-mode .contact-meta>span{color:#5d6e63}
+body.light-mode .topbar nav a{color:#344641}
+body.light-mode .topbar nav a.active{color:#456b36}
+body.light-mode .theme-toggle{background:#eee8dc;border-color:#c9c0b1}
+body.light-mode .tool-btn{background:#fffdf7;color:#33464a;border-color:#d8d0c2}
+body.light-mode .search-hint,body.light-mode .search-result small{color:#65736d}
+body.light-mode .search-result{border-color:#e1dbcf;color:#29383a}
+body.light-mode .comparison{overflow:hidden}
+
+/* Remove the oversized decorative initial that looked like a stray letter. */
+.bio-panel::before,.bio-panel::after{content:none!important;display:none!important}
+
+/* Keep the hero label and headline separated and legible at every width. */
+.signal-card{left:24px;bottom:25px;min-width:245px;max-width:calc(100% - 48px);padding:16px 18px;gap:9px}
+.signal-card strong{display:block;font-size:clamp(13px,1.25vw,16px);line-height:1.4;letter-spacing:.035em;white-space:nowrap}
+.signal-label,.signal-sub{line-height:1.45}
+.visual-stamp{top:64px;right:20px;max-width:calc(100% - 40px);white-space:nowrap}
+.visual-stamp i{font-style:normal;color:#9aadb6}
+body.light-mode .visual-stamp i{color:#66766b}
+
+/* Larger type in the career comparison, selected-career reasons and role panel. */
+.comparison th{font-size:14px;padding:15px 14px}
+.comparison td{font-size:14px;line-height:1.6;padding:16px 14px}
+.reason-list strong{font-size:16px;line-height:1.45}
+.reason-list small{font-size:14px;line-height:1.55}
+.reason-list b{font-size:13px}
+.security-stack{padding:28px}
+.stack-item{padding:15px 0;gap:14px}
+.stack-item h4{font-size:16px;line-height:1.4}
+.stack-item p{font-size:14px;line-height:1.58}
+.cert-card p{font-size:14px;line-height:1.65;min-height:0}
+.reference>span{font-size:17px;font-weight:800}
+.reference strong{font-size:15px;line-height:1.6}
+.reference p{font-size:13px;line-height:1.65}
+.reference a{font-size:13px}
+
+/* Skill filter follows the width of the current-capability panel. */
+.skill-filter{width:calc((100% - 16px)*.41);box-sizing:border-box;justify-content:space-between;gap:2px}
+.skill-filter-btn{flex:1;min-width:0;padding:10px 8px;font-size:12px}
+.skill-filter-glider{max-width:calc(100% - 8px)}
+.skill-row strong{font-size:13px}
+.skill-row small{font-size:12px;line-height:1.65}
+
+/* Evidence cards use depth cues while preserving the readable grid. */
+.evidence-grid{perspective:1400px;align-items:stretch}
+.evidence-card{transform:translateZ(0) scale(.985);filter:saturate(.9);transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s,box-shadow .5s,border-color .3s}
+.evidence-card:hover,.evidence-card:focus-within{transform:translateY(-7px) scale(1.015) rotateX(1deg);filter:none;z-index:2;box-shadow:0 25px 60px rgba(0,0,0,.2);border-color:var(--lime)}
+.evidence-grid:has(.evidence-card:hover) .evidence-card:not(:hover){transform:scale(.965);filter:blur(.45px) saturate(.72);opacity:.86}
+.certificate-evidence{grid-column:1/-1;grid-template-columns:.85fr 1.15fr}
+.certificate-mini{box-shadow:0 24px 58px rgba(0,0,0,.24)}
+.certificate-open{font-size:14px;padding:14px 19px}
+.certificate-open.is-loading{opacity:.75;cursor:wait}
+.certificate-viewer.loaded .certificate-loading{pointer-events:none}
+
+/* Toasts compress into a neat pile; hovering expands the stack for reading. */
+.toast-stack{gap:0;align-content:end;perspective:900px}
+.toast{position:relative;transform-origin:bottom right;transition:transform .35s,opacity .3s,margin .35s;pointer-events:auto}
+.toast+.toast{margin-top:-8px;transform:translateY(0) scale(.97);z-index:2}
+.toast-stack:not(:hover) .toast:nth-last-child(2){transform:translateY(5px) scale(.94);opacity:.86}
+.toast-stack:not(:hover) .toast:nth-last-child(3){transform:translateY(10px) scale(.91);opacity:.68}
+.toast-stack:not(:hover) .toast:nth-last-child(4){transform:translateY(15px) scale(.88);opacity:.48}
+.toast-stack:hover .toast{transform:none!important;margin-top:8px;opacity:1!important}
+.toast-stack:hover .toast:first-child{margin-top:0}
+.topbar nav a{animation:navEnter .85s cubic-bezier(.2,.75,.2,1) both}
+@keyframes navEnter{from{opacity:0;transform:translateX(38px)}to{opacity:1;transform:translateX(0)}}
+.decode-char{display:inline-block;white-space:pre}
+.theme-wipe{position:fixed;inset:0;z-index:999;pointer-events:none;clip-path:circle(0 at var(--wipe-x,95%) var(--wipe-y,5%));transition:clip-path .72s cubic-bezier(.2,.75,.2,1)}
+.theme-wipe.active{clip-path:circle(150vmax at var(--wipe-x,95%) var(--wipe-y,5%))}
+.theme-wipe.to-light{background:#f4f1e9}.theme-wipe.to-dark{background:#08111d}
+@media(max-width:760px){
+ .skill-filter{width:100%;gap:2px}
+ .skill-filter-btn{font-size:11px;padding:10px 5px}
+ .signal-card{left:12px;bottom:16px;min-width:0;width:calc(100% - 24px);max-width:none;box-sizing:border-box}
+ .signal-card strong{font-size:clamp(11px,3vw,14px);white-space:normal}
+ .visual-stamp{right:12px;top:24px;font-size:7px}
+ .certificate-evidence{grid-column:1;display:flex;min-height:0}
+ .certificate-evidence .evidence-visual{height:220px;min-height:220px}
+ .reference{grid-template-columns:44px 1fr;gap:12px}
+ .reference strong{font-size:14px}
+ .reference p{font-size:12px}
+ .comparison th,.comparison td{font-size:12px;padding:11px 9px}
+ .reason-list strong{font-size:15px}
+ .reason-list small,.stack-item p{font-size:12px}
+ .stack-item h4{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .topbar nav a,.evidence-card,.toast,.theme-wipe{animation:none!important;transition:none!important}
+}
