@@ -54,7 +54,6 @@ if('IntersectionObserver' in window){
 
 
 // V4 interaction layer: theme, search, tab gliders and restrained magnetic feedback.
-const themeToggle=document.getElementById('themeToggle');
 const searchTrigger=document.getElementById('searchTrigger');
 const searchPanel=document.getElementById('searchPanel');
 const searchBackdrop=document.getElementById('searchBackdrop');
@@ -106,19 +105,6 @@ function showToast(title,detail){
   while(stack.children.length>4)stack.firstElementChild.remove();
   window.setTimeout(()=>{toast.style.opacity='0';toast.style.transform='translateX(20px)';window.setTimeout(()=>toast.remove(),250);},3600);
 }
-
-// Dark/light theme wipe, originating from the actual toggle position.
-themeToggle?.addEventListener('click',event=>{
-  if(reduceMotion)return;
-  const enabled=document.body.classList.contains('light-mode');
-  const rect=themeToggle.getBoundingClientRect();
-  const x=((event.clientX||rect.left+rect.width/2)/window.innerWidth)*100;
-  const y=((event.clientY||rect.top+rect.height/2)/window.innerHeight)*100;
-  const wipe=document.createElement('div');wipe.className='theme-wipe '+(enabled?'to-light':'to-dark');
-  wipe.style.setProperty('--wipe-x',x+'%');wipe.style.setProperty('--wipe-y',y+'%');
-  document.body.appendChild(wipe);requestAnimationFrame(()=>wipe.classList.add('active'));
-  window.setTimeout(()=>wipe.remove(),780);
-});
 
 // Decode headings once when they first enter view; resolved text stays readable thereafter.
 const decodeAlphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
