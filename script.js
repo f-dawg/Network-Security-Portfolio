@@ -94,3 +94,107 @@ if(skillButtons.length){moveSkillGlider(skillButtons[0]);window.addEventListener
 
 // Gentle magnetic response on desktop only; disabled for touch and reduced motion.
 if(!reduceMotion&&window.matchMedia('(pointer:fine)').matches){document.querySelectorAll('.hero-actions .btn-primary').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)*.09,dy=(e.clientY-r.top-r.height/2)*.12;el.style.transform=`translate(${dx}px,${dy}px)`;});el.addEventListener('pointerleave',()=>{el.style.transform='';});});}
+
+
+// V6 motion and evidence interactions.
+function showToast(title,detail){
+  const stack=document.getElementById('toastStack');if(!stack)return;
+  const toast=document.createElement('div');toast.className='toast';
+  const strong=document.createElement('strong');strong.textContent=title;
+  const small=document.createElement('small');small.textContent=detail||'';
+  toast.append(strong,small);stack.appendChild(toast);
+  while(stack.children.length>4)stack.firstElementChild.remove();
+  window.setTimeout(()=>{toast.style.opacity='0';toast.style.transform='translateX(20px)';window.setTimeout(()=>toast.remove(),250);},3600);
+}
+
+// Dark/light theme wipe, originating from the actual toggle position.
+themeToggle?.addEventListener('click',event=>{
+  if(reduceMotion)return;
+  const enabled=document.body.classList.contains('light-mode');
+  const rect=themeToggle.getBoundingClientRect();
+  const x=((event.clientX||rect.left+rect.width/2)/window.innerWidth)*100;
+  const y=((event.clientY||rect.top+rect.height/2)/window.innerHeight)*100;
+  const wipe=document.createElement('div');wipe.className='theme-wipe '+(enabled?'to-light':'to-dark');
+  wipe.style.setProperty('--wipe-x',x+'%');wipe.style.setProperty('--wipe-y',y+'%');
+  document.body.appendChild(wipe);requestAnimationFrame(()=>wipe.classList.add('active'));
+  window.setTimeout(()=>wipe.remove(),780);
+});
+
+// Decode headings once when they first enter view; resolved text stays readable thereafter.
+const decodeAlphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function decodeHeading(element){
+  if(element.dataset.decoded==='true')return;element.dataset.decoded='true';
+  const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  const chars=[];
+  nodes.forEach(node=>{
+    const original=node.nodeValue;const fragment=document.createDocumentFragment();
+    [...original].forEach(char=>{
+      if(char===' '||char==='\n'){fragment.appendChild(document.createTextNode(char));return;}
+      const span=document.createElement('span');span.className='decode-char';span.textContent=char;span.dataset.final=char;
+      fragment.appendChild(span);chars.push(span);
+    });
+    node.parentNode.replaceChild(fragment,node);
+  });
+  chars.forEach((span,index)=>{
+    const final=span.dataset.final;let frame=0;const settleAt=index*11+240;
+    const timer=window.setInterval(()=>{
+      frame+=1;
+      if(frame*34>=settleAt){span.textContent=final;window.clearInterval(timer);}
+      else span.textContent=decodeAlphabet[Math.floor(Math.random()*decodeAlphabet.length)];
+    },34);
+  });
+}
+if(!reduceMotion&&'IntersectionObserver'in window){
+  const decodeTargets=[...document.querySelectorAll('.hero h1,.section-heading h2')];
+  const decodeObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{if(entry.isIntersecting){decodeHeading(entry.target);decodeObserver.unobserve(entry.target);}});
+  },{threshold:.35});
+  decodeTargets.forEach(el=>decodeObserver.observe(el));
+}else{
+  document.querySelectorAll('.hero h1,.section-heading h2').forEach(el=>el.dataset.decoded='true');
+}
+
+// Certificate viewer: show a short loading handoff, then focus the original PDF.
+const certificateModal=document.getElementById('certificateModal');
+const certificateFrame=document.getElementById('certificateFrame');
+const certificateViewer=document.getElementById('certificateViewer');
+const certificateLoading=document.getElementById('certificateLoading');
+const certificateOpen=document.getElementById('openCertificate');
+function closeCertificate(){
+  certificateModal?.classList.remove('open');certificateModal?.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';if(certificateFrame)certificateFrame.src='about:blank';
+}
+certificateOpen?.addEventListener('click',()=>{
+  if(!certificateModal||!certificateFrame||!certificateViewer)return;
+  certificateModal.classList.add('open');certificateModal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';certificateViewer.classList.remove('loaded');
+  certificateLoading?.classList.remove('hidden');
+  certificateOpen.classList.add('is-loading');certificateOpen.textContent='Loading certificate…';
+  window.setTimeout(()=>{
+    certificateFrame.src='NETWORKPRO%20FORZIQ.pdf#toolbar=0&navpanes=0&view=FitH';
+    certificateViewer.classList.add('loaded');certificateOpen.classList.remove('is-loading');
+    certificateOpen.innerHTML='View full certificate <span>↗</span>';
+  },850);
+});
+certificateModal?.querySelectorAll('[data-close-certificate]').forEach(el=>el.addEventListener('click',closeCertificate));
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&certificateModal?.classList.contains('open'))closeCertificate();});
+certificateFrame?.addEventListener('load',()=>{if(certificateFrame.src!=='about:blank')certificateViewer?.classList.add('loaded');});
+
+// Mouse-direction tilt on the decorative certificate preview.
+const certificatePreview=document.querySelector('.certificate-evidence .certificate-mini');
+if(certificatePreview&&!reduceMotion&&window.matchMedia('(pointer:fine)').matches){
+  certificatePreview.addEventListener('pointermove',event=>{
+    const r=certificatePreview.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;
+    certificatePreview.style.transform=`rotateX(${-y*9}deg) rotateY(${x*12}deg) rotateZ(-1deg) scale(1.025)`;
+  });
+  certificatePreview.addEventListener('pointerleave',()=>certificatePreview.style.transform='rotate(-2deg)');
+}
+
+// Reference links provide a small stacked toast without blocking the destination.
+document.querySelectorAll('#references .reference a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    const row=link.closest('.reference');const number=row?.querySelector(':scope > span')?.textContent||'Reference';
+    showToast('Opening '+number,link.textContent.trim());
+  });
+});
