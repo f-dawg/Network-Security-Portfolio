@@ -61,14 +61,6 @@ const searchInput=document.getElementById('siteSearch');
 const searchResults=document.getElementById('searchResults');
 const searchHint=document.getElementById('searchHint');
 
-if(themeToggle){
-  themeToggle.addEventListener('click',()=>{
-    const enabled=document.body.classList.toggle('light-mode');
-    themeToggle.setAttribute('aria-pressed',String(enabled));
-    themeToggle.setAttribute('aria-label',enabled?'Switch to dark theme':'Switch to light theme');
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',enabled?'#eef3f2':'#08111d');
-  });
-}
 function closeSearch(){if(!searchPanel)return;searchPanel.hidden=true;searchBackdrop.hidden=true;searchTrigger?.focus();}
 function openSearch(){if(!searchPanel)return;searchPanel.hidden=false;searchBackdrop.hidden=false;setTimeout(()=>searchInput?.focus(),30);}
 searchTrigger?.addEventListener('click',openSearch);
