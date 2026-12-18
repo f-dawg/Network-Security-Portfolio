@@ -98,41 +98,7 @@ function showToast(title,detail){
   window.setTimeout(()=>{toast.style.opacity='0';toast.style.transform='translateX(20px)';window.setTimeout(()=>toast.remove(),250);},3600);
 }
 
-// Decode headings once when they first enter view; resolved text stays readable thereafter.
-const decodeAlphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-function decodeHeading(element){
-  if(element.dataset.decoded==='true')return;element.dataset.decoded='true';
-  const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
-  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-  const chars=[];
-  nodes.forEach(node=>{
-    const original=node.nodeValue;const fragment=document.createDocumentFragment();
-    [...original].forEach(char=>{
-      if(char===' '||char==='\n'){fragment.appendChild(document.createTextNode(char));return;}
-      const span=document.createElement('span');span.className='decode-char';span.textContent=char;span.dataset.final=char;
-      fragment.appendChild(span);chars.push(span);
-    });
-    node.parentNode.replaceChild(fragment,node);
-  });
-  chars.forEach((span,index)=>{
-    const final=span.dataset.final;let frame=0;const settleAt=index*11+240;
-    const timer=window.setInterval(()=>{
-      frame+=1;
-      if(frame*34>=settleAt){span.textContent=final;window.clearInterval(timer);}
-      else span.textContent=decodeAlphabet[Math.floor(Math.random()*decodeAlphabet.length)];
-    },34);
-  });
-}
-if(!reduceMotion&&'IntersectionObserver'in window){
-  const decodeTargets=[...document.querySelectorAll('.hero h1,.section-heading h2')];
-  const decodeObserver=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{if(entry.isIntersecting){decodeHeading(entry.target);decodeObserver.unobserve(entry.target);}});
-  },{threshold:.35});
-  decodeTargets.forEach(el=>decodeObserver.observe(el));
-}else{
-  document.querySelectorAll('.hero h1,.section-heading h2').forEach(el=>el.dataset.decoded='true');
-}
-
+// Keep headings as normal text for clean, complete glyph rendering.
 // Certificate viewer: show a short loading handoff, then focus the original PDF.
 const certificateModal=document.getElementById('certificateModal');
 const certificateFrame=document.getElementById('certificateFrame');
