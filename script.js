@@ -98,7 +98,7 @@ if(!reduceMotion&&window.matchMedia('(pointer:fine)').matches){document.querySel
 
 // V6 motion and evidence interactions.
 function showToast(title,detail){
-  const stack=document.getElementById('toastStack');if(!stack)return;
+  const stack=document.getElementById('toastStack');if(!stack)return;stack.classList.add('has-toasts');
   const toast=document.createElement('div');toast.className='toast';
   const strong=document.createElement('strong');strong.textContent=title;
   const small=document.createElement('small');small.textContent=detail||'';
@@ -170,16 +170,14 @@ certificateOpen?.addEventListener('click',()=>{
   certificateModal.classList.add('open');certificateModal.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';certificateViewer.classList.remove('loaded');
   certificateLoading?.classList.remove('hidden');
-  certificateOpen.classList.add('is-loading');certificateOpen.textContent='Loading certificate…';
+  certificateOpen.classList.add('is-loading');certificateOpen.setAttribute('aria-busy','true');certificateOpen.textContent='Loading certificate…';
   window.setTimeout(()=>{
     certificateFrame.src='NETWORKPRO%20FORZIQ.pdf#toolbar=0&navpanes=0&view=FitH';
-    certificateViewer.classList.add('loaded');certificateOpen.classList.remove('is-loading');
-    certificateOpen.innerHTML='View full certificate <span>↗</span>';
-  },850);
+  },650);
 });
 certificateModal?.querySelectorAll('[data-close-certificate]').forEach(el=>el.addEventListener('click',closeCertificate));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&certificateModal?.classList.contains('open'))closeCertificate();});
-certificateFrame?.addEventListener('load',()=>{if(certificateFrame.src!=='about:blank')certificateViewer?.classList.add('loaded');});
+certificateFrame?.addEventListener('load',()=>{if(certificateFrame.src!=='about:blank'){certificateViewer?.classList.add('loaded');certificateOpen?.classList.remove('is-loading');certificateOpen?.removeAttribute('aria-busy');if(certificateOpen)certificateOpen.innerHTML='View full certificate <span>↗</span>';}});
 
 // Mouse-direction tilt on the decorative certificate preview.
 const certificatePreview=document.querySelector('.certificate-evidence .certificate-mini');
