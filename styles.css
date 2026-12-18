@@ -491,3 +491,24 @@ h1 span,h2 span,.chosen-copy h3 span,.contact-panel h2 span{
   .certificate-evidence .evidence-visual{height:210px;min-height:210px}
   .certificate-evidence .evidence-body{padding:22px}
 }
+
+
+/* Typography correction: keep each title line as one continuous gradient surface. */
+h1,h2{line-height:1.12;overflow:visible}
+.hero h1 > span,
+.section-heading h2 > span,
+.contact-panel h2 > span{
+  display:inline-block;
+  max-width:100%;
+  line-height:inherit;
+  background-image:linear-gradient(90deg,#d7ffa4 0%,#9be8a8 52%,#8cc7ec 100%);
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero h1 > span{white-space:nowrap}
+@media(max-width:760px){
+  .hero h1 > span{white-space:normal}
+}
