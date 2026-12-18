@@ -293,9 +293,9 @@ body.light-mode .strip-label{color:#557a36}
 @keyframes navEnter{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:translateX(0)}}
 .decode-char{display:inline-block;white-space:pre}
 h1 .decode-char,h2 .decode-char{will-change:contents}
-.theme-wipe{position:fixed;inset:0;z-index:999;pointer-events:none;clip-path:circle(0 at var(--wipe-x,95%) var(--wipe-y,5%));transition:clip-path .72s cubic-bezier(.2,.75,.2,1)}
-.theme-wipe.active{clip-path:circle(150vmax at var(--wipe-x,95%) var(--wipe-y,5%))}
-.theme-wipe.to-light{background:#f5f1e9}.theme-wipe.to-dark{background:#08111d}
+
+
+
 @media(max-width:760px){
  .certificate-evidence{grid-column:1;display:flex;min-height:0}
  .certificate-evidence .evidence-visual{height:220px;min-height:220px}
@@ -309,7 +309,7 @@ h1 .decode-char,h2 .decode-char{will-change:contents}
 @media(prefers-reduced-motion:reduce){
  .topbar nav a{animation:none}
  .evidence-card,.certificate-mini{transition:none}
- .theme-wipe{display:none}
+ 
  .loading-ring{animation:none}
 }
 
@@ -430,9 +430,9 @@ body.light-mode .visual-stamp i{color:#66766b}
 .topbar nav a{animation:navEnter .85s cubic-bezier(.2,.75,.2,1) both}
 @keyframes navEnter{from{opacity:0;transform:translateX(38px)}to{opacity:1;transform:translateX(0)}}
 .decode-char{display:inline-block;white-space:pre}
-.theme-wipe{position:fixed;inset:0;z-index:999;pointer-events:none;clip-path:circle(0 at var(--wipe-x,95%) var(--wipe-y,5%));transition:clip-path .72s cubic-bezier(.2,.75,.2,1)}
-.theme-wipe.active{clip-path:circle(150vmax at var(--wipe-x,95%) var(--wipe-y,5%))}
-.theme-wipe.to-light{background:#f4f1e9}.theme-wipe.to-dark{background:#08111d}
+
+
+
 @media(max-width:760px){
  .skill-filter{width:100%;gap:2px}
  .skill-filter-btn{font-size:11px;padding:10px 5px}
@@ -450,5 +450,44 @@ body.light-mode .visual-stamp i{color:#66766b}
  .stack-item h4{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
- .topbar nav a,.evidence-card,.toast,.theme-wipe{animation:none!important;transition:none!important}
+ .topbar nav a,.evidence-card,.toast,
+}
+
+
+/* Requested visual refinements: restore the earlier title palette and tighten selected evidence cards. */
+h1{font-size:clamp(48px,5.2vw,76px);line-height:1.03;max-width:100%}
+h1 span,h2 span,.chosen-copy h3 span,.contact-panel h2 span{
+  background:linear-gradient(100deg,#d7ffa4 5%,#9be8a8 55%,#8cc7ec);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-copy{min-width:0}
+.hero h1 span{white-space:nowrap}
+.evidence-grid{grid-auto-rows:auto}
+.evidence-card{height:auto}
+.evidence-grid>.evidence-card:nth-child(-n+2){align-self:start}
+.evidence-grid>.evidence-card:nth-child(-n+2) .evidence-visual{height:160px}
+.evidence-grid>.evidence-card:nth-child(-n+2) .evidence-body{padding:20px 22px}
+.evidence-grid>.evidence-card:nth-child(-n+2) .evidence-body p{font-size:12px;line-height:1.65;margin:8px 0}
+.evidence-grid>.evidence-card:nth-child(-n+2) .evidence-tags{margin:12px 0 2px}
+.certificate-evidence{
+  grid-column:1/-1;grid-template-columns:minmax(240px,.55fr) minmax(0,1.45fr);
+  min-height:260px;height:auto;align-self:start;
+}
+.certificate-evidence .evidence-visual{height:260px;min-height:260px;padding:20px}
+.certificate-evidence .evidence-body{padding:24px 28px;display:flex;flex-direction:column;align-items:flex-start}
+.certificate-mini{width:min(100%,290px);transform:none}
+.certificate-open{
+  margin-top:18px;display:inline-flex;align-items:center;gap:15px;
+  border:0;border-radius:3px 14px 3px 14px;background:var(--lime);color:#101b19;
+  padding:13px 18px;font:800 12px var(--sans);box-shadow:0 8px 28px rgba(183,243,107,.12);
+}
+.certificate-open:hover{background:var(--lime2);transform:translateY(-2px);box-shadow:0 12px 35px rgba(183,243,107,.22)}
+.certificate-open span{font-size:16px}
+.certificate-open.is-loading{opacity:.75;cursor:wait}
+@media(max-width:760px){
+  h1{font-size:clamp(44px,8vw,62px)}
+  .hero h1 span{white-space:normal}
+  .certificate-evidence{grid-column:1;grid-template-columns:1fr;min-height:0}
+  .certificate-evidence .evidence-visual{height:210px;min-height:210px}
+  .certificate-evidence .evidence-body{padding:22px}
 }
