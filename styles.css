@@ -619,3 +619,98 @@ td{font-size:13px;line-height:1.7;padding:15px 13px}
 @media(prefers-reduced-motion:reduce){
  .certificate-modal,.certificate-dialog{transition:none}
 }
+
+
+/* SENTINEL readability + colour correction: replace every olive/grey-green surface */
+:root{
+ --panel:#102b3a;
+ --panel2:#123448;
+ --line:#31566a;
+ --muted:#b9cbd4;
+ --soft:#8faab8;
+ --sage:#82d9dc;
+ --sage2:#b0ece8;
+}
+.gap-panel,
+.reflection-prompts>div,
+.road-proof,
+.road-marker,
+.callout,
+.trend-card,
+.career-card,
+.evidence-card,
+.certificate-preview,
+.certificate-dialog,
+.certificate-dialog-head,
+.certificate-dialog-foot{
+ background-color:#102b3a;
+}
+.gap-panel{background:linear-gradient(145deg,#102b3a,#0d2635)}
+.reflection-prompts>div{background:linear-gradient(145deg,#123448,#102b3a);border-color:#31566a}
+.road-proof{background:linear-gradient(105deg,#123448,#102b3a);border-color:#31566a}
+.road-marker{background:#123448;border-color:#4b8293;color:#a8e8e7}
+.callout{background:#123448;border-color:#31566a}
+.callout.caution{background:#173044}
+.career-card,.trend-card,.evidence-card{background:linear-gradient(145deg,#102b3a,#0d2635)}
+.career-card.featured{background:linear-gradient(145deg,#143b4d,#102b3a)}
+.certificate-preview{background:radial-gradient(circle at 50% 45%,#16445a,#0d2635 72%)}
+.panel,.skill-panel,.reflection-main{background:linear-gradient(145deg,#102b3a,#0d2635)}
+.gap-table th{font-size:12px;line-height:1.5;color:#b8cbd4}
+.gap-table td{font-size:14px;line-height:1.7;padding:16px 12px}
+.gap-table td:first-child{font-size:14px;color:#8fe1df}
+.skill-row strong{font-size:15px;line-height:1.5}
+.skill-row p,.skill-row small{font-size:14px;line-height:1.8;color:#bdcbd2}
+.skill-row .level{font-size:11px}
+.panel-label,.road-time,.road-proof b,.reflection-prompts>div>span{font-size:11px;letter-spacing:.1em}
+.road-content h3{font-size:22px;line-height:1.35}
+.road-content>p,.road-proof span{font-size:14px;line-height:1.75}
+.road-proof{padding:15px 18px;gap:20px;border-radius:14px}
+.reflection-main p{font-size:15px;line-height:1.85;color:#c1cfd5}
+.reflection-main h3{font-size:29px;line-height:1.3}
+.reflection-prompts{gap:12px}
+.reflection-prompts>div{padding:19px 21px;border-radius:16px}
+.reflection-prompts h4{font-size:15px;line-height:1.4}
+.reflection-prompts p{font-size:13px;line-height:1.7;color:#bdcbd2}
+.section-note{font-size:15px;line-height:1.75;color:#b5c7d0}
+.evidence-body p{font-size:14px;line-height:1.8;color:#bdcbd2}
+.evidence-tags span{font-size:12px}
+.table-scroll{overflow-x:auto}
+
+/* Certificate: show the certificate sheet as the visual focus, without a dashboard frame */
+.certificate-modal{padding:3vh 3vw;align-items:center;justify-content:center}
+.certificate-modal-backdrop{background:rgba(2,10,17,.88);backdrop-filter:none}
+.certificate-dialog{
+ width:min( min(68vw, 760px), 92vw);
+ height:94vh;max-height:94vh;
+ border:0;border-radius:0;background:transparent;box-shadow:none;
+ overflow:visible;
+ display:flex;align-items:center;justify-content:center;
+}
+.certificate-dialog-head,.certificate-dialog-foot{display:none!important}
+.certificate-viewer{
+ flex:0 1 auto;width:min(68vw,760px);height:94vh;min-height:0;
+ background:transparent;overflow:hidden;border:0;border-radius:0;
+ display:flex;align-items:center;justify-content:center;
+}
+.certificate-viewer iframe{
+ display:block;width:100%;height:100%;background:transparent;border:0;
+}
+.certificate-close{
+ position:fixed;top:18px;right:22px;z-index:5;
+ width:44px;height:44px;border-radius:50%;
+ background:#102b3a;border:1px solid #4b8293;
+ box-shadow:0 8px 28px #0006;
+}
+.certificate-loading{background:transparent;color:#d5e5eb;font-size:15px}
+.certificate-loading small{font-size:13px}
+@media(max-width:700px){
+ .certificate-modal{padding:5vh 2vw}
+ .certificate-dialog,.certificate-viewer{width:96vw;height:88vh;max-height:88vh}
+ .certificate-close{top:10px;right:10px}
+ .skill-row strong{font-size:14px}
+ .skill-row p,.skill-row small,.road-content>p,.road-proof span,.reflection-main p{font-size:13px}
+ .gap-table td{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .certificate-dialog{transition:none}
+}
