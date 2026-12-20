@@ -31,7 +31,7 @@ button{cursor:pointer}
 .topbar nav a:hover:after,.topbar nav a.active:after{right:0}
 .top-cta{border:1px solid var(--line);padding:9px 13px;white-space:nowrap}
 .top-cta span{color:var(--sage)}
-.nav-tools{margin-left:auto}
+.nav-tools{margin-left:0;order:3}\n.topbar nav{margin-left:auto;order:2}\n.top-cta{order:4}
 .tool-btn,.menu-toggle{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);background:transparent;color:var(--sage)}
 .tool-btn{font-size:21px;position:relative}
 .tool-btn kbd{position:absolute;right:4px;bottom:2px;font:8px var(--mono);color:var(--soft)}
@@ -309,7 +309,7 @@ footer p,footer>a:last-child{font-size:9px;color:var(--muted)}
  .section-heading{gap:24px}
 }
 @media(max-width:850px){
- .topbar{height:72px}.nav-tools{margin-left:auto}.menu-toggle{display:grid}
+ .topbar{height:72px}.nav-tools{margin-left:auto;order:2}.menu-toggle{display:grid;order:3}.topbar nav{order:4}
  .topbar nav{display:none;position:absolute;top:71px;left:0;right:0;padding:18px 24px 22px;background:#171e1a;border-bottom:1px solid var(--line);grid-template-columns:repeat(2,1fr);gap:0 18px}
  .topbar nav.open{display:grid}.topbar nav a{padding:12px 0;border-bottom:1px solid #303b33}
  .topbar nav a:after{display:none}.top-cta{display:none}
