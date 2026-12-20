@@ -490,3 +490,132 @@ h1 span,h2 span,.chosen-copy h3 span,.contact-panel h2 span{background:linear-gr
 @media(prefers-reduced-motion:reduce){
   .hero-visual:after{animation:none}
 }
+
+
+/* Readability and softer Sentinel surfaces — final visual refinement */
+:root{
+ --bg:#081923;--bg2:#0d2230;--panel:#102b3a;--panel2:#143548;
+ --line:#294b5b;--text:#edf5f7;--muted:#b5c5cd;--soft:#91a8b4;
+ --sage:#79d9dc;--sage2:#a2e7e7;--silver:#d0dce1;
+}
+/* Remove the unwanted grey/olive fills and unify all highlighted boxes */
+.panel,.bio-panel,.education,.identity,.security-stack,.comparison,.skill-panel,
+.gap-panel,.reflection-main,.reflection-prompts>div,.career-card,.trend-card,
+.road-proof,.callout,.evidence-card,.evidence-visual,.contact-panel{
+ background-color:#102b3a;
+ background-image:linear-gradient(145deg,#123244 0%,#0d2533 100%);
+ border-color:#2a4d5e;
+}
+.gap-panel,.road-proof,.reflection-prompts>div,.callout{
+ background-image:linear-gradient(135deg,#123448,#102b3a);
+}
+.callout.caution{background:linear-gradient(135deg,#263746,#1b2c3a);border-color:#6b8290}
+.career-card.featured{background:linear-gradient(145deg,#174052,#102b3a);border-color:#4a8290}
+.trend-art,.topology,.certificate-preview{background-color:#0c2635;border-color:#2a4d5e}
+.road-marker,.node,.device{background:#12384a;border-color:#4a8290;color:#9ae5e5}
+.tag-row span,.evidence-tags span{background:#15384a;border-color:#31596a;color:#a3e7e7}
+.skill-filter{background:#0c2635;border-color:#315365}
+.skill-filter-glider{background:#78d9dc}
+.skill-filter-btn.active{color:#08202b}
+.meter{background:#28495a}
+.meter i{background:linear-gradient(90deg,#39b9c5,#9be7dc)}
+/* Softer, more organic geometry */
+.panel,.bio-panel,.education,.identity,.security-stack,.comparison,.skill-panel,
+.gap-panel,.reflection-main,.reflection-prompts>div,.career-card,.trend-card,
+.road-proof,.callout,.evidence-card,.contact-panel,.hero-visual,.trend-art,
+.evidence-visual,.road-marker,.certificate-dialog,.certificate-mini,.search-panel,
+.search-result,.toast,.top-cta,.btn,.tool-btn,.menu-toggle,.skill-filter,
+.skill-filter-btn,.fit-badge,.tag-row span,.evidence-tags span{
+ border-radius:20px;
+}
+.road-marker{border-radius:14px}
+.callout{border-left-width:3px}
+.road-proof{padding:16px 19px}
+.evidence-card{overflow:hidden}
+.certificate-evidence .evidence-visual{border-radius:18px 18px 0 0}
+/* Comfortable reading sizes at desktop and laptop widths */
+.section-note{font-size:14px;line-height:1.85}
+.panel-label,.section-index,.road-time,.trend-no,.evidence-type{font-size:10px}
+.bio-panel p,.chosen-copy p,.reflection-main p{font-size:14px;line-height:1.9}
+.identity-row>span,.identity-row strong{font-size:11px}
+.edu-item p,.career-card>p,.card-detail p,.trend-card>p,
+.trend-bottom span,.road-content>p,.road-proof span{font-size:13px;line-height:1.8}
+.card-detail b,.trend-bottom b,.road-proof b{font-size:9px}
+th{font-size:10px;padding:14px}
+td{font-size:13px;line-height:1.7;padding:15px 13px}
+.skill-row strong{font-size:13px}
+.skill-row small{font-size:12px;line-height:1.8}
+.level{font-size:9px}
+.reflection-prompts h4{font-size:13px}
+.reflection-prompts p{font-size:12px;line-height:1.7}
+.road-time{font-size:10px}
+.road-content h3{font-size:21px}
+.road-proof b{font-size:9px}
+.certificate-evidence .evidence-body p{font-size:13px;line-height:1.8}
+.certificate-open{font-size:12px;padding:14px 20px}
+@media(max-width:850px){
+ .section-note{font-size:13px}
+ .bio-panel p,.chosen-copy p,.reflection-main p{font-size:13px}
+ td{font-size:12px}
+}
+@media(max-width:600px){
+ .panel,.bio-panel,.education,.identity,.security-stack,.comparison,.skill-panel,
+ .gap-panel,.reflection-main,.reflection-prompts>div,.career-card,.trend-card,
+ .road-proof,.callout,.evidence-card,.contact-panel{border-radius:16px}
+ .section-note{font-size:13px}
+ .skill-row small,.reflection-prompts p{font-size:11px}
+ .road-content>p,.road-proof span,.trend-card>p{font-size:12px}
+}
+/* Certificate opens as a floating, animated dialog rather than a full-screen zoom */
+.certificate-modal{
+ display:flex;
+ visibility:hidden;
+ opacity:0;
+ pointer-events:none;
+ padding:28px;
+ background:transparent;
+ transition:opacity .28s ease,visibility .28s ease;
+}
+.certificate-modal.open{
+ display:flex;
+ visibility:visible;
+ opacity:1;
+ pointer-events:auto;
+}
+.certificate-modal-backdrop{
+ background:rgba(3,12,19,.76);
+ backdrop-filter:blur(7px);
+}
+.certificate-dialog{
+ width:min(860px,88vw);
+ height:min(690px,78vh);
+ max-height:78vh;
+ border:1px solid #426b7c;
+ border-radius:24px;
+ background:#0d2635;
+ box-shadow:0 32px 100px rgba(0,8,15,.55),0 0 0 1px rgba(121,217,220,.08);
+ overflow:hidden;
+ opacity:0;
+ transform:translateY(22px) scale(.965);
+ transition:transform .38s cubic-bezier(.2,.75,.25,1),opacity .3s ease;
+}
+.certificate-modal.open .certificate-dialog{
+ opacity:1;
+ transform:translateY(0) scale(1);
+}
+.certificate-dialog-head,.certificate-dialog-foot{
+ background:#0d2635;
+ border-color:#294b5b;
+ padding:16px 22px;
+}
+.certificate-viewer{background:#091d29}
+.certificate-loading{font-size:13px}
+.certificate-dialog-foot{font-size:11px}
+.certificate-close{border-radius:12px;background:#143548}
+@media(max-width:600px){
+ .certificate-modal{padding:12px}
+ .certificate-dialog{width:100%;height:84vh;max-height:84vh;border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ .certificate-modal,.certificate-dialog{transition:none}
+}
