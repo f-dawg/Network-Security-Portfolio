@@ -191,6 +191,7 @@ if(!reduceMotion&&window.matchMedia('(pointer:fine)').matches){
   el.addEventListener('pointermove',event=>{
    rect=el.getBoundingClientRect();
    const x=event.clientX-rect.left,y=event.clientY-rect.top;
+   el.classList.add('pointer-active');
    el.style.setProperty('--pointer-x',`${x}px`);
    el.style.setProperty('--pointer-y',`${y}px`);
    if(el.classList.contains('hero-visual')){
@@ -199,6 +200,7 @@ if(!reduceMotion&&window.matchMedia('(pointer:fine)').matches){
    }
   });
   el.addEventListener('pointerleave',()=>{
+   el.classList.remove('pointer-active');
    el.style.removeProperty('--pointer-x');el.style.removeProperty('--pointer-y');
    if(el.classList.contains('hero-visual'))el.style.transform='';
   });
