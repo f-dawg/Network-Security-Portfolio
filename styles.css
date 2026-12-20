@@ -31,7 +31,7 @@ button{cursor:pointer}
 .topbar nav a:hover:after,.topbar nav a.active:after{right:0}
 .top-cta{border:1px solid var(--line);padding:9px 13px;white-space:nowrap}
 .top-cta span{color:var(--sage)}
-.nav-tools{margin-left:0;order:3}\n.topbar nav{margin-left:auto;order:2}\n.top-cta{order:4}
+.nav-tools{margin-left:0;order:3}.topbar nav{margin-left:auto;order:2}.top-cta{order:4}
 .tool-btn,.menu-toggle{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);background:transparent;color:var(--sage)}
 .tool-btn{font-size:21px;position:relative}
 .tool-btn kbd{position:absolute;right:4px;bottom:2px;font:8px var(--mono);color:var(--soft)}
@@ -360,3 +360,63 @@ footer p,footer>a:last-child{font-size:9px;color:var(--muted)}
  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .js-reveal{opacity:1;transform:none}
 }
+
+/* SENTINEL — midnight operations, signal cyan and warm amber */
+:root{--bg:#07131d;--bg2:#0b1b27;--panel:#102330;--panel2:#142b39;--line:#294453;--text:#edf5f7;--muted:#a4b6bf;--soft:#718995;--sage:#69e0e7;--sage2:#a1f3ef;--silver:#c5d5da}
+body{background:#07131d;color:var(--text)}
+body:before{background:radial-gradient(ellipse at 78% 8%,#22b9ca29,transparent 34%),radial-gradient(ellipse at 4% 52%,#186f9124,transparent 36%),linear-gradient(145deg,#07131d,#0a1b28 58%,#07131d)}
+::selection{background:#69e0e7;color:#06131b}
+.ambient-one{background:#3bd5df;opacity:.1}.ambient-two{background:#d69a4c;opacity:.055}
+.reading-progress{background:linear-gradient(90deg,#4bc8dc,#8df0dc 72%,#e9b76c);box-shadow:0 0 14px #4bc8dc66}
+.topbar{background:#07131de8;border-bottom-color:#294453}
+.brand-mark{border-color:#69e0e7;color:#69e0e7;background:#0c2632}
+.brand-mark span,.top-cta span{color:#e9b76c}
+.topbar nav a:after{background:#69e0e7}
+.topbar nav a:hover,.topbar nav a.active,.top-cta:hover{color:#edf5f7}
+.top-cta,.tool-btn,.menu-toggle{border-color:#315365}
+.tool-btn,.menu-toggle{color:#69e0e7;background:#0b202c}
+.eyebrow{border-color:#315365;background:#0d2330;color:#c5d5da}
+.pulse,.status-dot,.live i{background:#69e0e7;box-shadow:0 0 13px #69e0e799}
+h1 span,h2 span,.chosen-copy h3 span,.contact-panel h2 span{background:linear-gradient(100deg,#70e6e5 0%,#9debd8 48%,#e8c17b 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.btn-primary{background:#69e0e7;color:#06151e;border-color:#69e0e7}
+.btn-primary:hover{background:#a1f3ef;border-color:#a1f3ef}
+.text-link{border-color:#4b7786;color:#c5d5da}.text-link:hover{color:#69e0e7}
+.hero-visual{border-color:#315365;background:linear-gradient(145deg,#102b3a,#0b1d2a 72%);box-shadow:0 24px 80px #020b1266}
+.hero-visual:before{background-image:linear-gradient(#8bdce20d 1px,transparent 1px),linear-gradient(90deg,#8bdce20d 1px,transparent 1px)}
+.hero-visual:after{background:#69e0e71a;animation:sentinelPulse 7s ease-in-out infinite alternate}
+@keyframes sentinelPulse{from{transform:scale(.88);opacity:.55}to{transform:scale(1.13);opacity:1}}
+.orbit{border-color:#4fc5d333}.core-shield svg path{stroke:#69e0e7}
+.node{border-color:#3c6676;background:#0b202c;color:#8debe8}
+.visual-stamp{border-color:#315365;background:#0b1d29;color:#a4b6bf}.visual-stamp b{color:#e9c17c}
+.visual-top,.visual-bottom{color:#9ab2bc}
+.signal-card{background:#091b27ef;border-color:#3a6270;box-shadow:0 18px 44px #020b1266}
+.signal-card strong em{color:#e9b76c}.signal-sub i{background:#69e0e7}.visual-code{color:#7795a1}
+.intro-strip{border-color:#294453}.strip-orbit{border-color:#3b7180;color:#69e0e7}
+.strip-label,.section-index,.panel-label,.road-time,.trend-no,.evidence-type{color:#7ce3e4}
+.panel,.career-card,.trend-card,.evidence-card,.comparison{background:linear-gradient(145deg,#102431,#0c1e2a);border-color:#294653;box-shadow:0 18px 55px #020b1230}
+.panel:hover,.career-card:hover,.trend-card:hover,.evidence-card:hover{border-color:#47798a}
+.bio-panel,.education,.identity,.security-stack,.comparison{background:linear-gradient(145deg,#102431,#0c1d29)}
+.career-card.featured{border-color:#4e9aa0;background:linear-gradient(150deg,#123340,#0c202c)}
+.fit-badge{background:#173a43;border-color:#376d75;color:#83e6e5}.fit-badge.muted{background:#10232e;color:#91a8b1}
+.career-icon,.card-number,.stack-symbol{color:#72e1e3}.reason-list>div{border-color:#294653}
+.lime-cell{color:#83e6e5!important}
+.trend-art{background:linear-gradient(145deg,#123341,#0a1c28);border-color:#294d5a}.trend-bottom{border-color:#294653}.trend-bottom b{color:#e8bd78}
+.callout{background:#102b36;border-color:#376c77}
+.skill-filter{background:#0b1e2a;border-color:#294653}.skill-filter-glider{background:#19434d}.skill-filter-btn.active{color:#9af0eb}
+.skill-row,.road-item{border-color:#294653}.road-line{background:#31596a}.road-dot{background:#69e0e7;box-shadow:0 0 12px #69e0e766}
+.evidence-card{overflow:hidden}.evidence-visual{background:linear-gradient(145deg,#102e3b,#0a1b27)}
+.evidence-tag,.tag-row span{border-color:#315565;background:#102936;color:#a3e9e7}
+.certificate-preview{background:radial-gradient(circle,#254b50,#0b1c27 72%)}
+.reference{border-color:#294653}.reference>span{color:#69e0e7}
+.search-panel{background:#0d2330;border-color:#376474;box-shadow:0 30px 100px #0009}
+.search-box{border-color:#315565}.search-result{background:#102a37}.search-result:hover{border-color:#4a8a91;background:#143542}
+.contact-panel{background:linear-gradient(125deg,#123440,#0d2430 65%,#102b35);border-color:#376b75}
+.contact-meta>span{color:#9ab7bf}.back-top{border-color:#315565;color:#69e0e7}
+.toast{background:#102b36;border-color:#477782}.toast strong{color:#7de5e5}
+.certificate-dialog{background:#0d2330;border-color:#376474}.certificate-viewer{background:#0a1b27}
+.certificate-close{border-color:#315565}.certificate-dialog-foot a{color:#69e0e7}
+.section-heading h2,.contact-panel h2{letter-spacing:-.065em}
+.panel,.career-card,.trend-card,.evidence-card,.contact-panel{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s}
+.career-card:hover,.trend-card:hover,.evidence-card:hover{transform:translateY(-5px);box-shadow:0 22px 60px #020b1255}
+@media(max-width:850px){.topbar nav{background:#0b1b27;border-bottom-color:#294653}}
+@media(prefers-reduced-motion:reduce){.hero-visual:after{animation:none}}
