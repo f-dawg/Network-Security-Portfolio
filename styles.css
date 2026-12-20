@@ -420,3 +420,73 @@ h1 span,h2 span,.chosen-copy h3 span,.contact-panel h2 span{background:linear-gr
 .career-card:hover,.trend-card:hover,.evidence-card:hover{transform:translateY(-5px);box-shadow:0 22px 60px #020b1255}
 @media(max-width:850px){.topbar nav{background:#0b1b27;border-bottom-color:#294653}}
 @media(prefers-reduced-motion:reduce){.hero-visual:after{animation:none}}
+
+
+/* SENTINEL refinement — softer geometry, consistent surfaces and pointer focus */
+:root{
+  --radius-card:20px;
+  --radius-panel:22px;
+  --radius-control:12px;
+  --surface:#102330;
+  --surface-raised:#142b39;
+}
+.panel,.career-card,.trend-card,.evidence-card,.comparison,.contact-panel,
+.gap-panel,.skill-panel,.reflection-main,.certificate-dialog,.search-panel{
+  border-radius:var(--radius-panel);
+  background-color:var(--surface);
+}
+.panel,.bio-panel,.education,.identity,.security-stack,.comparison,.gap-panel,.skill-panel,.reflection-main{
+  background:linear-gradient(145deg,#112735 0%,#0d202c 100%);
+}
+.career-card,.trend-card,.evidence-card{
+  border-radius:var(--radius-card);
+  background:linear-gradient(145deg,#122a37 0%,#0d202c 100%);
+}
+.career-card.featured{background:linear-gradient(145deg,#163744 0%,#102633 100%)}
+.contact-panel{background:linear-gradient(125deg,#153542 0%,#102735 62%,#112c37 100%)}
+.callout{border-radius:0 14px 14px 0;background:#102b36}
+.callout.caution{background:#29251d}
+.hero-visual{border-radius:26px}
+.signal-card{border-radius:15px}
+.eyebrow,.top-cta,.tool-btn,.menu-toggle,.btn,.fit-badge,.skill-filter,.skill-filter-btn,
+.evidence-tags span,.tag-row span,.node,.search-box button,.certificate-close,.back-top{
+  border-radius:var(--radius-control);
+}
+.brand-mark{border-radius:11px}
+.topbar nav a{border-radius:8px}
+.trend-art,.evidence-visual{border-radius:15px}
+.certificate-mini{border-radius:4px}
+.certificate-dialog{overflow:hidden;border-radius:22px}
+.certificate-dialog-head,.certificate-dialog-foot{background:#0d2330}
+.search-panel{border-radius:20px}
+.search-result{border-radius:11px}
+.toast{border-radius:14px}
+.skill-filter-glider{border-radius:9px}
+.meter{border-radius:999px;overflow:hidden}
+.reading-progress{border-radius:0 999px 999px 0}
+
+/* Pointer-follow focus: light tracks the cursor without hiding content */
+.hero-visual{--pointer-x:50%;--pointer-y:50%}
+.hero-visual:after{
+  left:var(--pointer-x);top:var(--pointer-y);
+  width:320px;height:320px;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(105,224,231,.15),rgba(105,224,231,.035) 42%,transparent 72%);
+  filter:blur(7px);
+}
+.panel,.career-card,.trend-card,.evidence-card,.contact-panel{
+  background-image:radial-gradient(280px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(105,224,231,.085),transparent 72%),linear-gradient(145deg,#122a37 0%,#0d202c 100%);
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s,background-color .3s;
+}
+.panel:hover,.career-card:hover,.trend-card:hover,.evidence-card:hover,.contact-panel:hover{
+  border-color:#47798a;
+  box-shadow:0 22px 58px #020b1250;
+}
+.hero-visual,.panel,.career-card,.trend-card,.evidence-card,.contact-panel{transform-style:preserve-3d}
+@media(max-width:850px){
+  .topbar nav{border-radius:0 0 18px 18px}
+  .topbar nav a{border-radius:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-visual:after{animation:none}
+}
