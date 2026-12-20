@@ -180,3 +180,27 @@ document.querySelectorAll('#references .reference a').forEach(link=>{
   showToast('Opening '+number,link.textContent.trim());
  });
 });
+
+
+// SENTINEL pointer focus — cursor-tracked light and gentle directional tilt.
+if(!reduceMotion&&window.matchMedia('(pointer:fine)').matches){
+ const focusTargets=document.querySelectorAll('.hero-visual,.panel,.career-card,.trend-card,.evidence-card,.contact-panel');
+ focusTargets.forEach(el=>{
+  let rect=null;
+  el.addEventListener('pointerenter',()=>{rect=el.getBoundingClientRect();});
+  el.addEventListener('pointermove',event=>{
+   rect=el.getBoundingClientRect();
+   const x=event.clientX-rect.left,y=event.clientY-rect.top;
+   el.style.setProperty('--pointer-x',`${x}px`);
+   el.style.setProperty('--pointer-y',`${y}px`);
+   if(el.classList.contains('hero-visual')){
+    const rx=((y/rect.height)-.5)*-2.2,ry=((x/rect.width)-.5)*2.8;
+    el.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+   }
+  });
+  el.addEventListener('pointerleave',()=>{
+   el.style.removeProperty('--pointer-x');el.style.removeProperty('--pointer-y');
+   if(el.classList.contains('hero-visual'))el.style.transform='';
+  });
+ });
+}
