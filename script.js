@@ -184,7 +184,7 @@ document.querySelectorAll('#references .reference a').forEach(link=>{
 
 // SENTINEL pointer focus — cursor-tracked light and gentle directional tilt.
 if(!reduceMotion&&window.matchMedia('(pointer:fine)').matches){
- const focusTargets=document.querySelectorAll('.hero-visual,.panel,.career-card,.trend-card,.evidence-card,.contact-panel');
+ const focusTargets=document.querySelectorAll('.hero-visual,.panel,.skill-panel,.gap-panel,.career-card,.trend-card,.evidence-card,.contact-panel,.reflection-prompts>div,.road-proof,.callout');
  focusTargets.forEach(el=>{
   let rect=null;
   el.addEventListener('pointerenter',()=>{rect=el.getBoundingClientRect();});
