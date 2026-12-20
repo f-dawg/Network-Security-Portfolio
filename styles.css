@@ -714,3 +714,45 @@ td{font-size:13px;line-height:1.7;padding:15px 13px}
 @media(prefers-reduced-motion:reduce){
  .certificate-dialog{transition:none}
 }
+
+
+/* Restore the cursor-following shine on all content panels and cards */
+.hero-visual,.panel,.skill-panel,.gap-panel,.career-card,.trend-card,.evidence-card,
+.contact-panel,.reflection-prompts>div,.road-proof,.callout{
+ --pointer-x:50%;--pointer-y:50%;
+ background-image:
+  radial-gradient(260px circle at var(--pointer-x) var(--pointer-y),rgba(105,224,231,.16),rgba(105,224,231,.055) 38%,transparent 72%),
+  linear-gradient(145deg,#123448,#0d2635);
+ transition:transform .32s cubic-bezier(.2,.7,.2,1),border-color .28s,box-shadow .32s,background-color .28s;
+}
+.hero-visual:hover,.panel:hover,.skill-panel:hover,.gap-panel:hover,.career-card:hover,
+.trend-card:hover,.evidence-card:hover,.contact-panel:hover,.reflection-prompts>div:hover,
+.road-proof:hover,.callout:hover{
+ border-color:#4b8293;
+ box-shadow:0 16px 42px rgba(0,8,15,.24),0 0 22px rgba(105,224,231,.055);
+}
+/* Keep body copy comfortably readable inside the remaining dense cards */
+.career-card>p,.card-detail p,.trend-card>p,.cert-card p,.reference p,
+.contact-panel p,.evidence-body p,.reflection-prompts p,.road-content>p,
+.road-proof span,.skill-row p,.skill-row small{
+ font-size:14px;line-height:1.8;
+}
+.career-card h3,.card-detail h4,.reflection-prompts h4,.skill-row strong{
+ font-size:16px;line-height:1.5;
+}
+.gap-table th,.gap-table td,table th,table td{
+ font-size:14px;line-height:1.7;
+}
+.road-time,.road-proof b,.panel-label,.evidence-type,.trend-no{
+ font-size:11px;line-height:1.5;
+}
+.cert-card a,.reference a,.text-link,.source-note{
+ font-size:12px;line-height:1.65;
+}
+@media(max-width:700px){
+ .career-card>p,.card-detail p,.trend-card>p,.cert-card p,.reference p,
+ .contact-panel p,.evidence-body p,.reflection-prompts p,.road-content>p,
+ .road-proof span,.skill-row p,.skill-row small{font-size:13px}
+ .career-card h3,.card-detail h4,.reflection-prompts h4,.skill-row strong{font-size:15px}
+ .gap-table th,.gap-table td,table th,table td{font-size:13px}
+}
